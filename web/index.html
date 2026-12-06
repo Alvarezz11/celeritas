@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Celeritas</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<canvas id="pista3d" hidden></canvas>
+<canvas id="pista"></canvas>
+
+<!-- arriba a la izquierda: puntos y velocidad -->
+<div id="marcador">
+  <div class="pts"><b id="m-pts">0</b> pts</div>
+  <div class="sub"><span id="m-vel">0 km/h</span> · <span id="m-rec">0%</span> <span data-i18n>de la vuelta</span></div>
+  <div class="derrape" id="m-derrape"></div>
+</div>
+
+<!-- arriba en el centro: lo justo -->
+<div id="barra">
+  <span class="item" data-i18n-title title="La generación del intento que está corriendo ahora"><i>Gen</i> <b id="b-gen">0</b></span>
+  <span class="item"><i data-i18n>Metas</i> <b id="b-metas">0</b></span>
+  <span class="item" data-i18n-title title="Antes de cruzar la meta: lo más lejos que ha llegado. Después: los puntos de su mejor vuelta"><i data-i18n>Récord</i> <b id="b-record">—</b></span>
+  <span class="item metas" data-i18n-title title="Vueltas completas seguidas sin batir el récord: un fallo vuelve a 0. Al llegar a 1000, pasa al siguiente mapa"><i data-i18n>Sin mejorar</i> <b id="b-sin">0/1000</b><span class="mini"><span id="b-sin-barra"></span></span></span>
+  <span class="item"><i id="b-mapa-n">1/10</i> <b id="b-mapa">Pradera</b></span>
+  <span class="item pi"><b id="b-temp">--°C</b> <i>CPU</i> <b id="b-cpu">--%</b></span>
+</div>
+
+<!-- abajo en el centro: cuánto tiempo lleva activa la IA -->
+<div id="reloj"><i data-i18n>Tiempo activo</i> <b id="t-activo">0d 00h 00m 00s</b></div>
+
+<!-- abajo a la derecha, lejos del botón de cámara: calidad del 3D (solo se ve en las vistas 3D) -->
+<button id="btn-calidad" hidden data-i18n-title title="Si el 3D va lento en este ordenador, pon calidad baja">Calidad 3D: alta</button>
+
+<div id="repeticion" hidden><span id="repe-titulo"></span><button id="btn-salir-repe" data-i18n>Volver al directo</button></div>
+<div id="pensando" hidden data-i18n>aprendiendo del intento…</div>
+
+<!-- abajo a la izquierda: el circuito entero (pincha para mover la cámara) y el botón de cámara -->
+<div id="abajo">
+  <canvas id="minimapa" data-i18n-title title="Pincha para mover la cámara ahí"></canvas>
+  <div class="fila-botones"><button id="btn-camara">Cámara: plano 2D</button><button id="btn-idioma">English</button></div>
+</div>
+
+<!-- a la derecha: los desplegables -->
+<aside id="panel">
+  <details class="tarjeta" id="d-evolucion">
+    <summary><span class="punto evo"></span><span data-i18n>Evolución</span></summary>
+    <div class="cuerpo">
+      <div class="fila-anillo">
+        <canvas id="anillo"></canvas>
+        <div class="datos">
+          <div><i data-i18n>Errores</i><b id="e-errores">0</b></div>
+          <div><i data-i18n>Mejor marca</i><b id="e-mejor">0</b> <small id="e-mejor-gen"></small></div>
+          <div><i data-i18n>Largo del mapa</i><b id="e-largo">0 m</b></div>
+        </div>
+      </div>
+      <div id="desglose" hidden>
+        <h4 data-i18n>De dónde salen los puntos del récord</h4>
+        <div id="desglose-filas"></div>
+      </div>
+      <h4><span data-i18n>Cada intento</span> <small><span class="ok">●</span> <span data-i18n>meta</span> &nbsp;<span class="ko">●</span> <span data-i18n>choque</span></small></h4>
+      <canvas id="g-intentos" class="grafica"></canvas>
+      <p class="nota" data-i18n>Cada punto es una generación: hasta dónde llegó en la vuelta antes de chocar. Al principio todo está abajo; poco a poco sube.</p>
+      <h4 data-i18n>Últimos logros</h4>
+      <ul id="hitos"></ul>
+    </div>
+  </details>
+
+  <details class="tarjeta" id="d-top">
+    <summary><span class="punto top"></span>Top 100 <small id="s-top"></small></summary>
+    <div class="cuerpo">
+      <table id="tabla-top">
+        <thead><tr><th>#</th><th data-i18n>Gen</th><th data-i18n>Puntos</th><th data-i18n>Tiempo</th><th data-i18n>Recorrido</th><th data-i18n>Vel. media</th><th data-i18n>Derrape</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p class="nota" data-i18n>Los 100 mejores intentos de este mapa. Son también los fantasmas que corren con él, cada uno del color de su bolita. Primero van los que cruzan la meta, por puntos; después, los que llegaron más lejos.</p>
+    </div>
+  </details>
+
+  <details class="tarjeta" id="d-mapas">
+    <summary><span class="punto map"></span><span data-i18n>Mapas</span> <small id="s-mapas"></small></summary>
+    <div class="cuerpo"><ol id="lista-mapas"></ol></div>
+  </details>
+
+  <details class="tarjeta" id="d-red">
+    <summary><span class="punto red"></span><span data-i18n>Red neuronal</span></summary>
+    <div class="cuerpo">
+      <canvas id="red"></canvas>
+      <p class="nota" data-i18n>Izquierda: lo que siente y lo que ven sus 9 ojos. Centro: 128 neuronas. Derecha: qué decide hacer. Las líneas grises son las conexiones más fuertes; las de color, la señal que pasa por ellas en este instante (verde empuja, rojo frena; más gruesa, más fuerte).</p>
+    </div>
+  </details>
+</aside>
+<script src="idioma.js"></script>
+<script src="tres.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
