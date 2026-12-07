@@ -49,7 +49,7 @@ In the web view the network is drawn live: you can see which neurons fire and wh
 3. Whatever went **better than it expected** becomes more likely; whatever went worse, less likely.
 4. It changes only a little each time, so it does not forget what already worked.
 
-The algorithm is **PPO**, the same family used to train robots and game agents. Here it is written by hand, together with the network, so every step can be read.
+The algorithm is **PPO**, the same family used to train robots and game agents. Here it is built from scratch with NumPy, together with the network, without AI libraries like PyTorch or TensorFlow, so every step can be read.
 
 ## The challenge
 
@@ -98,7 +98,7 @@ Open `http://localhost:8000` and watch it start from zero.
 
 ## How it was built
 
-Idea, design and deployment are my own, with [Claude](https://claude.ai) as an AI assistant during development. The neural network and its learning are written by hand, so every step can be read and understood: that was the goal.
+Idea, design and deployment are my own. The code was written with [Claude](https://claude.ai) as an AI assistant. The neural network and its learning are built from scratch, without AI libraries, so every step can be read and understood: that was the goal.
 
 ## License
 

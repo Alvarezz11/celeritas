@@ -49,7 +49,7 @@ En la web la red se dibuja en directo: se ve qué neuronas se activan y por qué
 3. Lo que salió **mejor de lo que esperaba** se vuelve más probable; lo que salió peor, menos.
 4. Cambia solo un poco cada vez, para no olvidar lo que ya le funcionaba.
 
-El algoritmo es **PPO**, de la misma familia que se usa para entrenar robots y agentes de videojuegos. Aquí está escrito a mano, igual que la red, para poder leer cada paso.
+El algoritmo es **PPO**, de la misma familia que se usa para entrenar robots y agentes de videojuegos. Aquí está construido desde cero con NumPy, igual que la red, sin librerías de IA como PyTorch o TensorFlow, para poder leer cada paso.
 
 ## El reto
 
@@ -98,7 +98,7 @@ Abre `http://localhost:8000` y míralo empezar desde cero.
 
 ## Cómo se ha hecho
 
-Idea, diseño y despliegue propios, con [Claude](https://claude.ai) como asistente de IA durante el desarrollo. La red neuronal y su aprendizaje están escritos a mano, para poder leer y entender cada paso: ese era el objetivo.
+Idea, diseño y despliegue propios. El código se ha escrito con [Claude](https://claude.ai) como asistente de IA. La red neuronal y su aprendizaje están construidos desde cero, sin librerías de IA, para poder leer y entender cada paso: ese era el objetivo.
 
 ## Licencia
 
