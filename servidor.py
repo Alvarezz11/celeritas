@@ -424,7 +424,7 @@ TIPOS = {".html": "text/html; charset=utf-8", ".js": "application/javascript; ch
 
 
 # ---------------------------------------------------------------- seguridad
-# La web se puede publicar en internet. Por eso:
+# Aunque está pensada para verla en casa, la web va con cuidado:
 #  - solo se puede LEER (GET). POST /api/control solo se acepta desde dentro del propio contenedor;
 #  - cada IP tiene un límite de peticiones por segundo, y hay un máximo de peticiones a la vez;
 #  - rutas y peticiones cortas, tiempo de espera corto, y cabeceras que impiden incrustar la web
@@ -495,8 +495,7 @@ class Manejador(BaseHTTPRequestHandler):
         pass
 
     def _ip(self):
-        # detrás del túnel de Cloudflare la IP real viene en esta cabecera
-        return self.headers.get("Cf-Connecting-Ip") or self.client_address[0]
+        return self.client_address[0]
 
     def _enviar(self, datos, tipo="application/json; charset=utf-8", codigo=200):
         cuerpo = datos if isinstance(datos, bytes) else json.dumps(datos, ensure_ascii=False).encode()
@@ -561,7 +560,7 @@ class Manejador(BaseHTTPRequestHandler):
         # No hay botones en la web: solo queda esto para usarlo a mano DESDE DENTRO del contenedor:
         #   docker exec celeritas python3 -c "import urllib.request as u; u.urlopen(u.Request('http://127.0.0.1:8000/api/control', b'{\"cmd\":\"guardar\"}'))"
         # Desde fuera (casa o internet) siempre se rechaza.
-        if self.client_address[0] != "127.0.0.1" or self.headers.get("Cf-Connecting-Ip"):
+        if self.client_address[0] != "127.0.0.1":
             return self._enviar({"error": "prohibido"}, codigo=403)
         if self.path != "/api/control":
             return self._enviar({"error": "no encontrado"}, codigo=404)

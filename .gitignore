@@ -1,5 +1,4 @@
 datos/*
 !datos/.gitkeep
-.env
 __pycache__/
 *.pyc

@@ -297,27 +297,22 @@ que mira, no la Pi.
 **Reproducción fluida**: `avanzarCola` va a 30 fotogramas/s constantes con ~6 de colchón y una
 corrección de como mucho ±8 %. Antes la velocidad cambiaba con lo que hubiera en la cola y daba tirones.
 
-## Seguridad y publicación (ronda 9)
+## Seguridad (ronda 9)
 
-Se publica en `celeritas.bivik.es` con un **túnel de Cloudflare** (servicio `tunel` del compose, perfil
-`publico`, token en `.env`, nunca en el zip). Pasos en `PUBLICAR.md`. Reglas:
+El proyecto es para usarlo en local (en casa). Aun así la web va con cuidado:
 
 - **Prioridad: no comprometer la Pi.** Nada de abrir puertos del router.
-- Web **solo lectura**: `POST /api/control` solo desde 127.0.0.1 dentro del contenedor y sin
-  `Cf-Connecting-Ip`. Otros métodos dan 501.
-- `Limitador` (cubo de fichas por IP, 40/s, ráfaga 80; IP real de `Cf-Connecting-Ip`), `Servidor` con
-  máximo 48 peticiones a la vez, `timeout` 15 s, rutas de más de 300 caracteres → 414, parámetros
-  malos → 400, cabeceras de seguridad con CSP estricta (`CABECERAS_SEGURIDAD`), solo se sirven
-  .html/.js/.css de `web/` (con `realpath`).
+- Web **solo lectura**: `POST /api/control` solo desde 127.0.0.1 dentro del contenedor. Otros métodos dan 501.
+- `Limitador` (cubo de fichas por IP, 40/s, ráfaga 80), `Servidor` con máximo 48 peticiones a la vez,
+  `timeout` 15 s, rutas de más de 300 caracteres → 414, parámetros malos → 400, cabeceras de seguridad
+  con CSP estricta (`CABECERAS_SEGURIDAD`), solo se sirven .html/.js/.css de `web/` (con `realpath`).
 - Contenedor: usuario 1000, `read_only`, `tmpfs /tmp`, `cap_drop: ALL`, `no-new-privileges`,
   512 MB, 1 CPU, 64 procesos, registros limitados, NumPy con versión fija, `HEALTHCHECK`.
 - Si se cambia la web y se añade algo de fuera (fuentes, imágenes externas), hay que tocar la CSP.
-- `cloudflared` con versión fija (`2026.12.0`), nunca `latest`. Regla de límite de visitas en Cloudflare
-  (500 peticiones / 10 s por IP) explicada en `PUBLICAR.md`.
 
 ## Ronda 10 (versión final)
 
-- Guardado seguro, copia diaria (7 días), historial guardado, `cloudflared` fijo, regla de Cloudflare.
+- Guardado seguro, copia diaria (7 días), historial guardado.
 - Récord con tiempo de vuelta ("5.678 pts · 48,2 s · gen 1.234") y panel "De dónde salen los puntos del
   récord" en Evolución (barras de derrape, velocidad, meta y rapidez).
 - Botón "Calidad 3D: alta/baja" (solo en vistas 3D; baja = 0,7 de resolución y sin árboles ni grada;

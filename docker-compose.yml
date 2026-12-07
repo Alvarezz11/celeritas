@@ -1,6 +1,5 @@
-# Celeritas en la Raspberry Pi.
-#   En casa:            docker compose up -d --build
-#   Publicado (túnel):  docker compose --profile publico up -d --build   (necesita el archivo .env con TUNNEL_TOKEN)
+# Celeritas en la Raspberry Pi (o en cualquier ordenador con Docker):
+#   docker compose up -d --build
 services:
   celeritas:
     build: .
@@ -18,35 +17,12 @@ services:
     mem_limit: 512m
     pids_limit: 64
     ports:
-      - "8000:8000"                    # para verlo en casa (http://IP-DE-LA-PI:8000). El router NO lo abre a internet.
+      - "8000:8000"                    # para verlo en casa: http://IP-DE-LA-PI:8000
     networks: [celeritas]
     restart: unless-stopped
     logging:
       driver: json-file
       options: { max-size: "1m", max-file: "2" }   # que los registros no llenen la microSD
-
-  # Túnel de Cloudflare: saca la web a celeritas.bivik.es SIN abrir ningún puerto del router.
-  # La conexión sale de la Pi hacia Cloudflare; desde internet nadie puede entrar a la Pi,
-  # solo llegar a la web de Celeritas a través de Cloudflare.
-  tunel:
-    image: cloudflare/cloudflared:2026.12.0     # versión fija: no cambia sola. Para actualizar, cambia el número a mano
-    container_name: celeritas-tunel
-    profiles: [publico]
-    command: tunnel --no-autoupdate run
-    environment:
-      - TUNNEL_TOKEN=${TUNNEL_TOKEN:-}
-    read_only: true
-    cap_drop: [ALL]
-    security_opt:
-      - no-new-privileges:true
-    mem_limit: 128m
-    pids_limit: 64
-    networks: [celeritas]
-    depends_on: [celeritas]
-    restart: unless-stopped
-    logging:
-      driver: json-file
-      options: { max-size: "1m", max-file: "2" }
 
 networks:
   celeritas:
