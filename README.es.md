@@ -45,7 +45,7 @@ Cuanto más derrapa, más rápido va y antes cruza la meta, más puntos gana.
 
 ## El reto
 
-**10 mapas.** Para desbloquear el siguiente tiene que dar **1000 vueltas seguidas** sin un solo fallo. Nadie sabe cuánto tardará: ni yo.
+**10 mapas.** Para desbloquear el siguiente tiene que dar **1000 vueltas seguidas** sin un solo fallo. Nadie sabe cuánto tardará: ni siquiera se puede calcular ni medir de antemano.
 
 ## Probarlo
 

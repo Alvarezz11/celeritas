@@ -45,7 +45,7 @@ The more it drifts, the faster it goes and the sooner it crosses the finish line
 
 ## The challenge
 
-**10 maps.** To unlock the next one it has to finish **1000 laps in a row** without a single mistake. Nobody knows how long that will take: not even me.
+**10 maps.** To unlock the next one it has to finish **1000 laps in a row** without a single mistake. Nobody knows how long that will take: it cannot even be calculated or measured in advance.
 
 ## Run it
 
