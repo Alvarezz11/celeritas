@@ -26,15 +26,12 @@ There is **one single car**, in real time. Every attempt is a **generation**: wh
 
 ## Its brain: the neural network
 
-```
-   WHAT IT SENSES (15)          THINKING (64 + 64)              WHAT IT DOES (9)
- ┌──────────────────────┐                                    ┌─────────────────────┐
- │ speed, slip, spin,   │      ┌────────┐   ┌────────┐       │ left / straight /   │
- │ drift angle, steering│ ───▶ │   64   │──▶│   64   │ ───▶  │ right, with gas,    │
- │ 9 eyes: -90° to +90° │      │neurons │   │neurons │       │ coast or handbrake  │
- └──────────────────────┘      └────────┘   └────────┘       └─────────────────────┘
-                                                  └──────────▶  + how many points it
-                                                                  expects to get
+```mermaid
+flowchart LR
+    A["<b>What it senses</b><br/>6 car readings<br/>9 eyes, -90° to +90°"] --> B["<b>64 neurons</b>"]
+    B --> C["<b>64 neurons</b>"]
+    C --> D["<b>What it does</b><br/>steer, throttle,<br/>handbrake (9 actions)"]
+    C --> E["<b>What it expects</b><br/>points from here on"]
 ```
 
 - **Inputs:** six readings about the car and **9 eyes**, rays that measure how far the asphalt goes in each direction. It cannot see ice, mud or puddles: it finds them by driving over them.

@@ -26,15 +26,12 @@ Hay **un solo coche**, en tiempo real. Cada intento es una **generación**: cuan
 
 ## Su cerebro: la red neuronal
 
-```
-   LO QUE SIENTE (15)            PIENSA (64 + 64)                LO QUE HACE (9)
- ┌──────────────────────┐                                    ┌─────────────────────┐
- │ velocidad, derrape,  │      ┌────────┐   ┌────────┐       │ izquierda / recto / │
- │ giro, ángulo, volante│ ───▶ │   64   │──▶│   64   │ ───▶  │ derecha, con gas,   │
- │ 9 ojos: -90° a +90°  │      │neuronas│   │neuronas│       │ soltar o freno mano │
- └──────────────────────┘      └────────┘   └────────┘       └─────────────────────┘
-                                                  └──────────▶  + cuántos puntos
-                                                                  espera conseguir
+```mermaid
+flowchart LR
+    A["<b>Lo que siente</b><br/>6 datos del coche<br/>9 ojos, de -90° a +90°"] --> B["<b>64 neuronas</b>"]
+    B --> C["<b>64 neuronas</b>"]
+    C --> D["<b>Lo que hace</b><br/>volante, gas,<br/>freno de mano (9 acciones)"]
+    C --> E["<b>Lo que espera</b><br/>puntos desde aquí"]
 ```
 
 - **Entradas:** seis datos del propio coche y **9 ojos**, rayos que miden hasta dónde llega el asfalto en cada dirección. No ve el hielo, el barro ni los charcos: los descubre al pisarlos.
