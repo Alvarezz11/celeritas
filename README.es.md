@@ -10,7 +10,7 @@
 
 ![Docker](https://img.shields.io/badge/Docker-arm64%20%7C%20amd64-2496ED?logo=docker&logoColor=white)
 
-**[▶ Míralo aprender en directo](https://celeritas.bivik.es)**
+**[Míralo aprender en directo](https://celeritas.bivik.es)**
 
 </div>
 
@@ -18,7 +18,7 @@ Empieza sin saber acelerar ni que existe una carretera. Se estrella, aprende y l
 
 ## Cómo funciona
 
-| 👀 Mira | 🧠 Decide | 🏎️ Conduce | 📈 Aprende |
+| Mira | Decide | Conduce | Aprende |
 |:---:|:---:|:---:|:---:|
 | 9 ojos ven la pista que tiene delante | Una red neuronal elige qué hacer | Volante, gas y freno de mano | Cada choque le hace un poco mejor |
 

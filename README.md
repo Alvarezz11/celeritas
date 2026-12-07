@@ -10,7 +10,7 @@
 
 ![Docker](https://img.shields.io/badge/Docker-arm64%20%7C%20amd64-2496ED?logo=docker&logoColor=white)
 
-**[▶ Watch it learn live](https://celeritas.bivik.es)**
+**[Watch it learn live](https://celeritas.bivik.es)**
 
 </div>
 
@@ -18,7 +18,7 @@ It starts without knowing how to accelerate or that there is a road. It crashes,
 
 ## How it works
 
-| 👀 It looks | 🧠 It decides | 🏎️ It drives | 📈 It learns |
+| It looks | It decides | It drives | It learns |
 |:---:|:---:|:---:|:---:|
 | 9 eyes see the track ahead | A neural network picks what to do | Steer, throttle, handbrake | Each crash makes it a bit better |
 
